@@ -106,7 +106,8 @@ a.brand small{font-size:20px;color:var(--orange);font-family:"Noto Sans TC",sans
 .prop .result{display:inline-block;margin-top:12px;background:var(--teal-soft);color:var(--teal-deep);font-weight:700;font-size:20px;border-radius:999px;padding:4px 14px}
 
 /* 媒體牆 */
-.marquee{overflow:hidden;background:var(--teal-deep);border-radius:14px;padding:16px 0;margin:36px 0;white-space:nowrap}
+.marquee{overflow:hidden;background:var(--teal-deep);border-radius:14px;padding:16px 0;margin:36px 0;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+section{scroll-margin-top:96px}
 .marquee-inner{display:inline-block;animation:scroll 26s linear infinite;padding-left:0}
 .marquee span{color:#f6b06a;font-size:22px;font-weight:700;margin:0 28px}
 .marquee span i{color:#fff;font-style:normal;margin:0 28px}
@@ -217,12 +218,12 @@ footer .f1{font-size:21px}
     </div>
     <div class="stat">
       <div class="num"><span data-count="11">11</span><span class="unit"> 票</span></div>
-      <p class="lbl">組長改選得票，11：10 當選</p>
+      <p class="lbl">組長改選得票，<span class="nw">11：10 當選</span></p>
       <p class="src">青諮會就業經濟組會議紀錄</p>
     </div>
     <div class="stat">
       <div class="num"><span data-count="11">11</span><span class="unit"> 項</span></div>
-      <p class="lbl">青諮會官方頁列出的委員提案</p>
+      <p class="lbl">青諮會委員提案</p>
       <p class="src">臺中市青年諮詢委員會</p>
     </div>
   </div>
@@ -231,7 +232,7 @@ footer .f1{font-size:21px}
 <!-- 學經歷 -->
 <section id="bio">
   <p class="eyebrow">學經歷</p>
-  <h2>工程師出身的創業者，走進青年議事桌</h2>
+  <h2>從埔里出發的創業者，走進青年議事桌</h2>
   <p class="lead">徐嘉成帶領團隊做資訊軟體與 AI 應用開發，也把這份專業帶進臺中市青年諮詢委員會，為青年政策、職涯探索與創業議題貢獻心力。</p>
   <figure class="bio-img">
     <img data-slot="IMG-001" src="images/IMG-001.webp" alt="山峰日出插畫，山間小鎮與蜿蜒山路迎向晨曦">
@@ -341,13 +342,13 @@ footer .f1{font-size:21px}
     </div>
     <div class="tl-item">
       <p class="tl-date">2026 年 6 月 30 日</p>
-      <h3>地方創生與 AI 應用工作坊（雲林場）講師</h3>
+      <h3>地方創生與 AI 應用工作坊講師</h3>
       <p><span class="nw">雲林女創力基地</span>（<span class="nw">虎尾鎮光明路 70 號</span>），與地方青年一起把 AI 工具帶進創生現場。</p>
     </div>
     <div class="tl-item">
       <p class="tl-date">2026 年 12 月</p>
       <h3>產業賦能講座講者</h3>
-      <p>擔任 12 月 5 日與 12 月 19 日兩場產業賦能成果推廣活動講者之一，主題為 AI 時代創業思維與企業經營管理應用。</p>
+      <p>預定擔任 12 月 5 日與 12 月 19 日兩場產業賦能成果推廣活動講者之一，主題為 AI 時代創業思維與企業經營管理應用。</p>
     </div>
   </div>
 </section>
@@ -401,7 +402,7 @@ footer .f1{font-size:21px}
   <div class="media-grid">
     <article class="card media-card">
       <p class="mname">天眼日報</p>
-      <h3>徐嘉成舜晉股份有限公司執行長等數十人訪<span class="nw">雲林</span>議長縣長及政商交流晚宴</h3>
+      <h3>徐嘉成等數十人訪雲林議長、縣長</h3>
       <p class="mdate">2026 年 5 月 11 日</p>
       <a class="more" href="https://www.tynews.com.tw/index/News/Show/id/194032" target="_blank" rel="noopener">看原文 →</a>
     </article>
@@ -419,12 +420,11 @@ footer .f1{font-size:21px}
     </article>
     <article class="card media-card">
       <p class="mname">臺中市青年諮詢委員會</p>
-      <h3>青諮會第四屆－就業經濟小組－第 2 次會議（組長票選 11：10）</h3>
-      <p class="mdate">2026 年 4 月 11 日</p>
+      <h3>青諮會第四屆就業經濟小組第 2 次會議</h3>
+      <p class="mdate">2026 年 4 月 11 日・<span class="nw">組長票選 11：10</span></p>
       <a class="more" href="https://youth.taichung.gov.tw/MeetingMinute/Detail/81bcc1a5-15c8-4226-83c9-2101904dda52" target="_blank" rel="noopener">看原文 →</a>
     </article>
   </div>
-  <p class="note">媒體牆 4 則皆為字卡：天眼日報與台灣華報原文縮圖無法下載，改用字卡呈現。其餘 2 則為青諮會官方頁面，同樣以字卡呈現。</p>
 </section>
 
 <!-- 聯絡 -->
@@ -477,9 +477,9 @@ navlinks.querySelectorAll('a').forEach(function (a) {
       function step(ts) {
         if (!start) start = ts;
         var p = Math.min((ts - start) / dur, 1);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US');
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
         if (p < 1) requestAnimationFrame(step);
-        else el.textContent = target.toLocaleString('en-US');
+        else el.textContent = String(target);
       }
       requestAnimationFrame(step);
     });
